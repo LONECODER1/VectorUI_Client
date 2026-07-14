@@ -14,6 +14,7 @@ export const useAuth = () => {
   const logout = async () => {
     try {
       await axios.post(`${ServerUrl}/api/auth/logout`, {}, { withCredentials: true });
+      localStorage.removeItem("token");
       dispatch(setUserData(null));
       // Optionally redirect here or handle in UI
     } catch (error) {

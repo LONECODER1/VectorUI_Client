@@ -23,6 +23,15 @@ import {
 
 export const ServerUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
+// Dynamic Axios Interceptor for header token auth
+axios.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 function App() {
   const dispatch = useDispatch();
   const userData = useSelector((state: any) => state.user.userData);

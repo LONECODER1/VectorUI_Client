@@ -47,7 +47,11 @@ function Auth({ onClose }) {
       const endpoint = isLogin ? "/api/auth/login" : "/api/auth/signup";
       const payload = isLogin ? { email: formData.email, password: formData.password } : formData;
       const result = await axios.post(ServerUrl + endpoint, payload, { withCredentials: true });
-      dispatch(setUserData(result.data));
+      const userData = result.data.user || result.data;
+      if (result.data.token) {
+        localStorage.setItem("token", result.data.token);
+      }
+      dispatch(setUserData(userData));
       onClose();
     } catch (error) {
       console.error("Auth Error:", error);
@@ -64,7 +68,11 @@ function Auth({ onClose }) {
       let name = User.displayName;
       let email = User.email;
       const result = await axios.post(ServerUrl + "/api/auth/googlesignup", { name, email }, { withCredentials: true });
-      dispatch(setUserData(result.data));
+      const userData = result.data.user || result.data;
+      if (result.data.token) {
+        localStorage.setItem("token", result.data.token);
+      }
+      dispatch(setUserData(userData));
       onClose();
     } catch (error) {
       dispatch(setUserData(null));

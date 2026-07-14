@@ -75,6 +75,7 @@ export default function Home() {
   const handleLogout = async () => {
     try {
       await axios.get(ServerUrl + "/api/auth/logout", { withCredentials: true });
+      localStorage.removeItem("token");
       dispatch(setUserData(null));
       dispatch(setAllComponents(null))
       dispatch(setAllUsers(null))
