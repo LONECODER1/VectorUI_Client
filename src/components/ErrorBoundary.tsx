@@ -34,6 +34,13 @@ export class ErrorBoundary extends Component<Props, State> {
               <p className="text-neutral-400 text-sm">
                 We're sorry, an unexpected error occurred.
               </p>
+              {this.state.error && (
+                <details className="text-left bg-black/40 p-4 rounded text-xs text-red-300 font-mono overflow-auto max-h-40">
+                  <summary className="cursor-pointer font-bold mb-1">View Error Details</summary>
+                  <p className="font-bold">{this.state.error.message}</p>
+                  <pre className="mt-2 whitespace-pre-wrap">{this.state.error.stack}</pre>
+                </details>
+              )}
               <button 
                 onClick={() => window.location.reload()}
                 className="mt-4 px-6 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg transition-colors"
