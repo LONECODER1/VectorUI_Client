@@ -53,14 +53,14 @@ export default function DocsPage() {
             <p className="text-sm text-white/60 mb-2 flex items-center gap-1.5">
               <span className="text-[#3be8ff]/60 font-bold">01</span> Install the package
             </p>
-            <CodeBlock code={`npm install vector-ui-lib`} lang="bash" />
+            <CodeBlock code={`npm install @adityagupta1112004/vector-ui-lib`} lang="bash" />
           </div>
 
           <div>
             <p className="text-sm text-white/60 mb-2 flex items-center gap-1.5">
               <span className="text-[#3be8ff]/60 font-bold">02</span> Import your component
             </p>
-            <CodeBlock code={`import { ComponentName } from "vector-ui-lib";`} lang="jsx" />
+            <CodeBlock code={`import { ComponentName } from "@adityagupta1112004/vector-ui-lib";`} lang="jsx" />
           </div>
 
           <div>
@@ -68,7 +68,7 @@ export default function DocsPage() {
               <span className="text-[#3be8ff]/60 font-bold">03</span> Use in your App.jsx
             </p>
             <CodeBlock
-              code={`import { UserAvatar, PricingCard } from "vector-ui-lib";\n\nexport default function App() {\n  return (\n    <div>\n      <UserAvatar src="/user.png" />\n      <PricingCard title="Pro" price={99} />\n    </div>\n  );\n}`}
+              code={`import { UserAvatar, PricingCard } from "@adityagupta1112004/vector-ui-lib";\n\nexport default function App() {\n  return (\n    <div>\n      <UserAvatar src="/user.png" />\n      <PricingCard title="Pro" price={99} />\n    </div>\n  );\n}`}
               lang="jsx"
             />
           </div>

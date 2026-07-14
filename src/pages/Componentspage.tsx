@@ -99,8 +99,8 @@ function GuidePanel() {
 function DetailPanel({ component, onBack }) {
   const [activeTab, setActiveTab] = useState("preview");
 
-  const importCode = `import { ${component.name} } from "vector-ui-lib";`;
-  const usageCode = `import { ${component.name} } from "vector-ui-lib";\n\nexport default function App() {\n  return (\n    <div>\n      <${component.name}${component.props?.length
+  const importCode = `import { ${component.name} } from "@adityagupta1112004/vector-ui-lib";`;
+  const usageCode = `import { ${component.name} } from "@adityagupta1112004/vector-ui-lib";\n\nexport default function App() {\n  return (\n    <div>\n      <${component.name}${component.props?.length
       ? `\n        ${component.props.map((p) => `${p}={/* value */}`).join("\n        ")}`
       : ""
     } />\n    </div>\n  );\n}`;
@@ -250,7 +250,7 @@ function DetailPanel({ component, onBack }) {
                 <p className="text-xs font-semibold text-white/50 mb-3 flex items-center gap-2">
                   <TbBrandNpm size={13} /> Install
                 </p>
-                <CodeBlock code={`npm install vector-ui-lib`} lang="bash" />
+                <CodeBlock code={`npm install @adityagupta1112004/vector-ui-lib`} lang="bash" />
               </div>
 
               <div>
